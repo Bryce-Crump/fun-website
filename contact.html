@@ -1,0 +1,393 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Linux Fanclub - Terminal Paradise</title>
+    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;700&family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        :root {
+            --primary: #00ff41;
+            --secondary: #0066cc;
+            --accent: #ff6b35;
+            --dark: #0a0a0a;
+            --darker: #000;
+            --light-green: rgba(0, 255, 65, 0.1);
+            --gradient: linear-gradient(135deg, #0a0a0a 0%, #1a1a2e 50%, #16213e 100%);
+        }
+        
+        body {
+            font-family: 'Inter', sans-serif;
+            line-height: 1.6;
+            color: #e0e0e0;
+            background: var(--gradient);
+            min-height: 100vh;
+            overflow-x: hidden;
+        }
+        
+        /* Animated background particles */
+        .particles {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: -1;
+        }
+        
+        .particle {
+            position: absolute;
+            width: 2px;
+            height: 2px;
+            background: var(--primary);
+            border-radius: 50%;
+            animation: float 6s ease-in-out infinite;
+            opacity: 0.7;
+        }
+        
+        @keyframes float {
+            0%, 100% { transform: translateY(0) translateX(0); }
+            50% { transform: translateY(-20px) translateX(10px); }
+        }
+        
+        /* Terminal-style header */
+        header {
+            background: linear-gradient(45deg, var(--darker), #1a1a2e);
+            color: var(--primary);
+            padding: 2rem;
+            text-align: center;
+            position: relative;
+            border-bottom: 2px solid var(--primary);
+            box-shadow: 0 4px 20px rgba(0, 255, 65, 0.3);
+        }
+        
+        header::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 4px;
+            background: linear-gradient(90deg, transparent, var(--primary), transparent);
+            animation: scan 2s linear infinite;
+        }
+        
+        @keyframes scan {
+            0% { transform: translateX(-100%); }
+            100% { transform: translateX(100%); }
+        }
+        
+        h1 {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 2.5rem;
+            font-weight: 700;
+            text-shadow: 0 0 20px var(--primary);
+            margin-bottom: 0.5rem;
+            animation: glow 2s ease-in-out infinite alternate;
+        }
+        
+        @keyframes glow {
+            from { text-shadow: 0 0 20px var(--primary); }
+            to { text-shadow: 0 0 30px var(--primary), 0 0 40px var(--primary); }
+        }
+        
+        .terminal-prompt {
+            font-family: 'JetBrains Mono', monospace;
+            color: #888;
+            font-size: 0.9rem;
+            opacity: 0;
+            animation: typewriter 1s steps(20) 1s forwards;
+        }
+        
+        @keyframes typewriter {
+            to { opacity: 1; }
+        }
+        
+        /* Futuristic navigation */
+        nav {
+            background: rgba(0, 0, 0, 0.8);
+            backdrop-filter: blur(10px);
+            padding: 1rem 0;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            border-bottom: 1px solid rgba(0, 255, 65, 0.3);
+        }
+        
+        .nav-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: center;
+            gap: 2rem;
+            padding: 0 2rem;
+        }
+        
+        nav a {
+            color: #ccc;
+            text-decoration: none;
+            padding: 0.8rem 1.5rem;
+            border: 1px solid transparent;
+            border-radius: 25px;
+            transition: all 0.3s ease;
+            font-weight: 500;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        
+        
+        nav a:hover {
+            color: var(--primary);
+            border-color: var(--primary);
+            box-shadow: 0 0 15px rgba(0, 255, 65, 0.4);
+            transform: translateY(-2px);
+        }
+        
+        /* Main content with cool styling */
+        main {
+            max-width: 1200px;
+            margin: 2rem auto;
+            padding: 0 2rem;
+        }
+        
+        section {
+            background: rgba(0, 0, 0, 0.7);
+            backdrop-filter: blur(10px);
+            margin: 2rem 0;
+            padding: 2rem;
+            border-radius: 15px;
+            border: 1px solid rgba(0, 255, 65, 0.2);
+            box-shadow: 0 8px 32px rgba(0, 255, 65, 0.1);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            position: relative;
+        }
+        
+        section::before {
+            content: '';
+            position: absolute;
+            top: -1px;
+            left: -1px;
+            right: -1px;
+            bottom: -1px;
+            background: linear-gradient(45deg, var(--primary), var(--secondary), var(--accent));
+            border-radius: 15px;
+            z-index: -1;
+            opacity: 0;
+            transition: opacity 0.3s ease;
+        }
+        
+        section:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 40px rgba(0, 255, 65, 0.2);
+        }
+        
+        section:hover::before {
+            opacity: 0.1;
+        }
+        
+        h2 {
+            font-family: 'JetBrains Mono', monospace;
+            color: var(--primary);
+            font-size: 1.8rem;
+            margin-bottom: 1rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+        
+        h2::before {
+            content: '>';
+            color: var(--accent);
+            font-weight: bold;
+        }
+        
+        p {
+            margin-bottom: 1rem;
+            font-size: 1.1rem;
+            line-height: 1.7;
+        }
+        
+        /* Penguin emoji animation */
+        .penguin {
+            display: inline-block;
+            animation: bounce 2s infinite;
+        }
+        
+        @keyframes bounce {
+            0%, 20%, 50%, 80%, 100% { transform: translateY(0); }
+            40% { transform: translateY(-10px); }
+            60% { transform: translateY(-5px); }
+        }
+        
+        /* Terminal-style footer */
+        footer {
+            background: var(--darker);
+            color: var(--primary);
+            text-align: center;
+            padding: 2rem;
+            margin-top: 4rem;
+            border-top: 2px solid var(--primary);
+            font-family: 'JetBrains Mono', monospace;
+        }
+        
+        /* Scrollbar styling */
+        ::-webkit-scrollbar {
+            width: 10px;
+        }
+        
+        ::-webkit-scrollbar-track {
+            background: var(--darker);
+        }
+        
+        ::-webkit-scrollbar-thumb {
+            background: var(--primary);
+            border-radius: 5px;
+        }
+        
+        ::-webkit-scrollbar-thumb:hover {
+            background: #00cc35;
+        }
+        
+        /* Responsive design */
+        @media (max-width: 768px) {
+            h1 {
+                font-size: 2rem;
+            }
+            
+            .nav-container {
+                flex-direction: column;
+                gap: 1rem;
+            }
+            
+            main {
+                padding: 0 1rem;
+            }
+            
+            section {
+                padding: 1.5rem;
+            }
+        }
+        
+        /* Code highlighting for distro names */
+        .distro {
+            background: rgba(0, 255, 65, 0.1);
+            color: var(--primary);
+            padding: 0.2rem 0.5rem;
+            border-radius: 4px;
+            font-family: 'JetBrains Mono', monospace;
+            font-weight: bold;
+        }
+    </style>
+</head>
+<body>
+    <div class="particles">
+        <!-- Particles will be generated by JavaScript -->
+    </div>
+
+    <header>
+        <h1>Linux Fanclub</h1>
+        <div class="terminal-prompt">user@linux:~$ welcome_to_terminal_paradise</div>
+    </header>
+    
+    <nav>
+        <div class="nav-container">
+            <a href="index.html">Home</a>
+            <a href="about.html">About</a>
+            <a href="contact.html">Contact</a>
+        </div>
+    </nav>
+    
+    <main>
+        <section>
+            <h2>Home</h2>
+            <p>Welcome to my little corner of the internet dedicated to all things Linux! <span class="penguin">🐧</span> This site is a celebration of my love for the open-source world and the freedom, creativity, and community that Linux represents. I love how Linux puts control back into the hands of the user — whether it's customizing my desktop exactly how I want it, exploring different distros, or diving into the command line just for the fun of it.</p>
+            <p>It's more than just an operating system to me; it's a mindset built around learning, sharing, and building together. This fan club is all about enjoying that journey, experimenting fearlessly, and connecting with others who share the same passion for the penguin-powered world.</p>
+        </section>
+        
+        <section>
+            <h2>About</h2>
+            <p>My Linux journey started with <span class="distro">Linux Mint</span>, and it will always have a special place in my heart. Mint was the distro that made everything click for me — it felt welcoming, stable, and just worked right out of the box. It gave me the confidence to explore, tweak, and really understand how Linux works.</p>
+            <p>Even though I'm currently running <span class="distro">CachyOS</span> and enjoying the performance and Arch-based experience, I'll admit it: I still like Mint more. There's just something about its simplicity and comfort that feels like home.</p>
+            <p>That said, the fun of Linux is in exploring, so I'm not stopping here. Next on my list is <span class="distro">Garuda Linux</span>, and I'm planning to try either the <span class="distro">Mokka edition</span> or the <span class="distro">Cinnamon edition</span>. I'm excited to see how Garuda's bold style and performance tweaks compare to what I've used so far.</p>
+            <p>For me, Linux isn't about finding one "perfect" distro — it's about the adventure of trying new ones, learning along the way, and enjoying every step of the journey.</p>
+        </section>
+        
+        <section>
+            <h2>Contact</h2>
+            <p>Got a favorite distro, a cool setup to share, or just want to talk Linux? Feel free to reach out! This fan club is all about connecting with fellow penguin lovers, swapping tips, and celebrating the open-source world together.</p>
+            <p>Whether you're a beginner or a seasoned terminal wizard, I'd love to hear from you. <span class="penguin">🐧</span></p>
+        </section>
+    </main>
+    
+    <footer>
+        <p>user@linux:~$ echo "© 2024 Linux Fanclub. Open Source Forever."</p>
+    </footer>
+
+    <script>
+        // Generate floating particles
+        function createParticles() {
+            const particles = document.querySelector('.particles');
+            const particleCount = 50;
+            
+            for (let i = 0; i < particleCount; i++) {
+                const particle = document.createElement('div');
+                particle.className = 'particle';
+                particle.style.left = Math.random() * 100 + '%';
+                particle.style.top = Math.random() * 100 + '%';
+                particle.style.animationDelay = Math.random() * 6 + 's';
+                particle.style.animationDuration = (Math.random() * 4 + 4) + 's';
+                particles.appendChild(particle);
+            }
+        }
+        
+        // Smooth scrolling for navigation
+        document.querySelectorAll('nav a').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                target.scrollIntoView({
+                    behavior: 'smooth',
+                    block: 'start'
+                });
+            });
+        });
+        
+        // Initialize particles when page loads
+        window.addEventListener('load', createParticles);
+        
+        // Add typing effect to sections
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.style.animation = 'fadeInUp 0.6s ease forwards';
+                }
+            });
+        });
+        
+        document.querySelectorAll('section').forEach(section => {
+            observer.observe(section);
+        });
+    </script>
+
+    <style>
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+    </style>
+</body>
+</html>
